@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Kanini Mwau - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Rose Kanini Mwau</h1>
+        <p>Full-Stack Developer | Open Source Enthusiast</p>
+    </header>
+
+    <main class="portfolio-grid">
+        <div class="portfolio-item" data-description="Professional portrait in an office environment." tabindex="0">
+            <div class="loader"></div>
+            <img src="images/official.jpg" alt="Official Office Portrait" loading="lazy">
+            <div class="overlay">
+                <p>Professional Office Look</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item" data-description="Focused software developer working late." tabindex="0">
+            <div class="loader"></div>
+            <img src="images/developer_desk.jpg" alt="Software Developer at Desk" loading="lazy">
+            <div class="overlay">
+                <p>Coding in Action</p>
+            </div>
+        </div>
+
+        <div class="portfolio-item" data-description="Profile picture for GitHub with skills listed." tabindex="0">
+            <div class="loader"></div>
+            <img src="images/github_profile.jpg" alt="GitHub Profile Picture" loading="lazy">
+            <div class="overlay">
+                <p>GitHub Profile Ready</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="image-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="caption">
+        <span class="close-button" role="button" aria-label="Close" tabindex="0">&times;</span>
+        <span class="prev-button" role="button" aria-label="Previous image" tabindex="0">&#10094;</span>
+        <span class="next-button" role="button" aria-label="Next image" tabindex="0">&#10095;</span>
+        <img class="modal-content" id="modal-image" alt="Enlarged Image">
+        <div id="caption"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

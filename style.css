@@ -1,0 +1,248 @@
+/* Basic Reset & Body Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header Styling */
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    font-size: 1.1rem;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Portfolio Grid Layout */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+    gap: 25px; /* Space between items */
+    padding: 25px;
+    max-width: 1200px;
+    margin: 30px auto; /* Center the grid */
+}
+
+/* Individual Portfolio Item Styling */
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    background-color: #e0e0e0; /* Placeholder background */
+    display: flex; /* Use flex to center spinner */
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 350px; /* Fixed height for images */
+    object-fit: cover; /* Crop images to fit */
+    display: block;
+    transition: transform 0.3s ease-in-out;
+    opacity: 0;
+}
+
+.portfolio-item img.loaded {
+    opacity: 1;
+}
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    position: absolute;
+    z-index: 1;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Make focused portfolio items visible for keyboard users */
+.portfolio-item:focus {
+    outline: 3px solid rgba(102,175,233,0.9);
+    outline-offset: 2px;
+}
+
+/* Overlay for Hover Effect */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    overflow: hidden;
+    width: 100%;
+    height: 0; /* Hidden by default */
+    transition: .5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-item:hover .overlay {
+    height: 25%; /* Show on hover */
+}
+
+.overlay p {
+    color: white;
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 0;
+}
+
+/* Modal (Popup Image) Styling */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    padding-top: 60px; /* Location of the box */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.9); /* Black w/ opacity */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal.show {
+    opacity: 1;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 80%;
+    max-height: 80vh; /* Viewport height */
+    object-fit: contain; /* Ensure image fits without cropping */
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    transition: transform 0.3s ease-in-out; /* Smooth transition for zoom */
+}
+
+.modal-content.zoom-in {
+    transform: scale(1.5); /* Adjust zoom level as needed */
+    cursor: zoom-out;
+}
+
+/* Previous and Next buttons for modal */
+.prev-button,
+.next-button {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -50px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.next-button {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev-button:hover,
+.next-button:hover {
+    background-color: rgba(0,0,0,0.8);
+}
+
+#caption {
+    margin: 15px auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 10px 0;
+    font-size: 1.1rem;
+}
+
+/* Close Button for Modal */
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    header p {
+        font-size: 1rem;
+    }
+    .portfolio-grid {
+        grid-template-columns: 1fr; /* Stack items on small screens */
+        padding: 15px;
+        gap: 15px;
+    }
+    .modal-content {
+        width: 90%;
+        max-height: 70vh;
+        object-fit: contain; /* Ensure it fits within the viewport */
+        transform: scale(1) !important; /* Disable zoom on small screens */
+        cursor: default; /* Remove zoom cursor */
+    }
+    .close-button {
+        font-size: 30px;
+        right: 20px;
+        top: 10px;
+    }
+    .prev-button, .next-button {
+        font-size: 16px;
+        padding: 10px;
+        margin-top: -30px;
+    }
+}
